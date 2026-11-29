@@ -66,3 +66,4 @@ start_time,end_time,description,action,affected_instruments
 2026-03-25 00:00:00+00:00,2026-03-25 23:59:00+00:00,Unknown low readings of the shadowband CMP11 DHI,remove_data,CMP11_128758
 2026-03-21 00:00:00+00:00,2026-03-26 23:59:00+00:00,Angles logged by the tracker are incorrect maybe due to connecting to the tracker with a laptop.,remove_data,Solys2_140027
 2026-06-10 12:00:00+00:00,2026-06-11 13:00:00+00:00,Soiling of the DR30 documented in GH issue 274,remove_data,DR30_65086
+2026-10-15 00:00:00+00:00,2026-06-20 09:35:00+00:00,Soiling of SHP1 pyrheliometer approx. 1 percent lower than DR30/CHP1,remove_data,SHP1_185163
