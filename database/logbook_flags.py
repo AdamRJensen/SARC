@@ -19,8 +19,12 @@ logbook["end_time"] = (
     .dt.tz_convert("UTC")
 )
 
+# Only parse logbook entries that have a start date after 2025-04-01
+# N.B.: Missing timestamps are silently dropped
+logbook = logbook[logbook["start_time"] >= pd.Timestamp("2025-04-01 00:00+00:00")]
+
 # Initialize logbook flags DataFrame with 1-minute intervals
-start_time = max([logbook["start_time"].min(), pd.Timestamp("2025-04-01", tz="UTC")])
+start_time = logbook["start_time"].min()
 end_time = logbook["end_time"].max()
 times = pd.date_range(start_time, end_time, freq="1min")
 logbook_flags = pd.DataFrame(index=times)
@@ -30,10 +34,7 @@ cleaning_events = logbook[logbook["Event type"] == "Cleaning / regular inspectio
 
 logbook_flags["cleaning_flag"] = False
 for _, row in cleaning_events.iterrows():
-    cleaning_period = (logbook_flags.index >= row["start_time"]) & (
-        logbook_flags.index <= row["end_time"]
-    )
-    logbook_flags.loc[cleaning_period, "cleaning_flag"] = True
+    logbook_flags.loc[ row["start_time"]: row["end_time"], "cleaning_flag"] = True
 
 # Create soiling flags
 cleaning_days_threshold = 3
@@ -49,15 +50,15 @@ for component in ["ghi", "dhi", "dni"]:
     # Initialize soiling flag column
     logbook_flags[f"soiling_flag_{component}"] = False
     for _, row in soiling_events.iterrows():
-        soiling_start = row["start_time"]
+        soiling_timestamp = row["start_time"]
 
-        # Identify if there was a cleaning event in the previous 3 days
+        # Identify if there was a cleaning event N days ago (see cleaning_days_threshold)
         prev_cleaning_times = logbook_flags.index[
             (
                 logbook_flags.index
-                >= soiling_start - pd.Timedelta(days=cleaning_days_threshold)
+                >= soiling_timestamp - pd.Timedelta(days=cleaning_days_threshold)
             )
-            & (logbook_flags.index < soiling_start)
+            & (logbook_flags.index < soiling_timestamp)
             & logbook_flags["cleaning_flag"]
         ]
 
@@ -65,10 +66,7 @@ for component in ["ghi", "dhi", "dni"]:
             # if there was a cleaning event, flag up to the event
             period_start = prev_cleaning_times.max()
         else:
-            # if there was no cleaning event in the past 3 days, flag the past 3 days
-            period_start = soiling_start - pd.Timedelta(days=cleaning_days_threshold)
+            # if there was no cleaning event in the past N days, flag the past N days
+            period_start = soiling_timestamp - pd.Timedelta(days=cleaning_days_threshold)
 
-        mask = (logbook_flags.index >= period_start) & (
-            logbook_flags.index <= soiling_start
-        )
-        logbook_flags.loc[mask, f"soiling_flag_{component}"] = True
+        logbook_flags.loc[period_start: soiling_timestamp, f"soiling_flag_{component}"] = True
