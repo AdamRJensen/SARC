@@ -67,3 +67,7 @@ start_time,end_time,description,action,affected_instruments
 2026-03-21 00:00:00+00:00,2026-03-26 23:59:00+00:00,Angles logged by the tracker are incorrect maybe due to connecting to the tracker with a laptop.,remove_data,Solys2_140027
 2026-06-10 12:00:00+00:00,2026-06-11 13:00:00+00:00,Soiling of the DR30 documented in GH issue 274,remove_data,DR30_65086
 2026-10-15 00:00:00+00:00,2026-06-20 09:35:00+00:00,Soiling of SHP1 pyrheliometer approx. 0.5 percent lower than DR30/CHP1,remove_data,SHP1_185163
+2025-05-04 04:20:00+00:00,2025-05-04 05:43:00+00:00,Likely dew.,remove_data,"SMP22_200057_GHI_Wm2,SR300_45389_GHI_Wm2,SR30_23485_GHI_Wm2,SMP12_233555_GHI_Wm2"
+2025-09-06 05:30:00+00:00,2025-09-06 07:15:00+00:00,Likely dew.,remove_data,"SMP22_200057_GHI_Wm2,SR300_45389_GHI_Wm2,SR30_23485_GHI_Wm2,SMP12_233555_GHI_Wm2"
+2025-10-18 07:50:00+00:00,2025-10-18 08:30:00+00:00,Likely dew.,remove_data,SMP22_200057_GHI_Wm2
+2025-10-19 05:50:00+00:00,2025-10-19 09:05:00+00:00,Likely dew.,remove_data,SMP22_200057_GHI_Wm2
